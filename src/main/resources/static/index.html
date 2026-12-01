@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClipStream</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand"><span class="logo">▶</span> ClipStream</div>
+    <div id="userBox" class="user hidden">
+        <span id="userName"></span>
+        <button id="logoutBtn" class="ghost">Log out</button>
+    </div>
+</header>
+
+<main>
+    <!-- Auth -->
+    <section id="authView" class="card narrow">
+        <h1>Long videos in. <span class="accent">Viral shorts out.</span></h1>
+        <p class="muted">Upload a podcast, stream or lecture. ClipStream finds the best moments and renders
+            captioned 9:16 clips automatically.</p>
+        <div class="tabs">
+            <button class="tab active" data-tab="login">Log in</button>
+            <button class="tab" data-tab="register">Sign up</button>
+        </div>
+        <form id="authForm">
+            <input id="nameInput" class="hidden" placeholder="Your name" autocomplete="name">
+            <input id="emailInput" type="email" placeholder="Email" required autocomplete="email">
+            <input id="passwordInput" type="password" placeholder="Password (min 8 chars)" required minlength="8"
+                   autocomplete="current-password">
+            <button type="submit" class="primary" id="authSubmit">Log in</button>
+            <p id="authError" class="error"></p>
+        </form>
+    </section>
+
+    <!-- App -->
+    <section id="appView" class="hidden">
+        <div class="card">
+            <h2>New clipping job</h2>
+            <form id="uploadForm" class="upload">
+                <label class="drop" id="dropZone">
+                    <input type="file" id="fileInput" accept="video/*" hidden>
+                    <span id="dropText">Drop a video here or <u>browse</u></span>
+                </label>
+                <div class="row">
+                    <input id="titleInput" placeholder="Title (optional)">
+                    <select id="clipCountInput">
+                        <option value="1">1 clip</option>
+                        <option value="3" selected>3 clips</option>
+                        <option value="5">5 clips</option>
+                        <option value="8">8 clips</option>
+                    </select>
+                    <button type="submit" class="primary" id="uploadBtn">Generate clips</button>
+                </div>
+                <div id="uploadProgress" class="bar hidden"><div></div></div>
+                <p id="uploadError" class="error"></p>
+            </form>
+        </div>
+
+        <div class="layout">
+            <div class="card jobs">
+                <h2>Your jobs</h2>
+                <ul id="jobList"></ul>
+                <p id="noJobs" class="muted">No jobs yet. Upload a video to get started.</p>
+            </div>
+            <div class="card detail" id="jobDetail">
+                <p class="muted">Select a job to see its progress and clips.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>Built by <a href="https://github.com/Aditya-54" target="_blank" rel="noopener">Aditya Sharma</a> · Java 21 · Spring Boot</footer>
+<script src="/app.js"></script>
+</body>
+</html>

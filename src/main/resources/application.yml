@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: clipstream
+  threads:
+    virtual:
+      enabled: true                 # Java 21 virtual threads for request handling
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+  datasource:
+    url: jdbc:h2:file:./data/db/clipstream;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_SERVER=TRUE
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate            # Flyway owns the schema
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  ai:
+    # LLM scoring is optional. Set LLM_PROVIDER=openai plus an OpenAI-compatible endpoint/key
+    # (Groq, OpenAI, or Ollama at http://localhost:11434). With "none" a heuristic scorer is used.
+    model:
+      chat: ${LLM_PROVIDER:none}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      base-url: ${LLM_BASE_URL:https://api.groq.com/openai}
+      api-key: ${LLM_API_KEY:not-set}
+      chat:
+        options:
+          model: ${LLM_MODEL:llama-3.3-70b-versatile}
+          temperature: 0.2
+
+clipstream:
+  storage-dir: ${CLIPSTREAM_STORAGE:./data/jobs}
+  ffmpeg: ${FFMPEG_PATH:ffmpeg}
+  ffprobe: ${FFPROBE_PATH:ffprobe}
+  transcriber-url: ${TRANSCRIBER_URL:http://localhost:8001}
+  pipeline:
+    max-concurrent-jobs: 2          # whole pipelines running at once
+    max-concurrent-renders: 3       # FFmpeg render processes at once (CPU guard)
+    max-attempts: 3
+    stage-timeout: PT30M
+  clips:
+    default-count: 3
+    min-seconds: 20
+    max-seconds: 60
+  quota:
+    minutes-per-day: 180
+  jwt:
+    secret: ${CLIPSTREAM_JWT_SECRET:Y2xpcHN0cmVhbS1kZXYtc2VjcmV0LWtleS1jaGFuZ2UtbWUtMjU2LWJpdHMtbG9uZw==}
+    ttl: PT12H
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/clipstream}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}

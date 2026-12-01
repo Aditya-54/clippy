@@ -1,0 +1,19 @@
+target/
+data/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Python sidecar
+__pycache__/
+.venv/
+venv/
+
+# Secrets
+.env
