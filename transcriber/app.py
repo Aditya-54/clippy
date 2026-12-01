@@ -1,5 +1,5 @@
 """
-ClipStream transcription sidecar.
+Clippy transcription sidecar.
 
 A tiny FastAPI service wrapping faster-whisper. The Java backend sends a 16 kHz mono WAV
 and gets back word-level timestamps, which drive highlight detection and animated captions.
@@ -17,7 +17,7 @@ MODEL_SIZE = os.getenv("WHISPER_MODEL", "small")
 DEVICE = os.getenv("WHISPER_DEVICE", "auto")          # "cuda" on an NVIDIA GPU, else "cpu"
 COMPUTE_TYPE = os.getenv("WHISPER_COMPUTE", "int8")   # int8 quantization: fast on CPU
 
-app = FastAPI(title="ClipStream Transcriber")
+app = FastAPI(title="Clippy Transcriber")
 model = WhisperModel(MODEL_SIZE, device=DEVICE, compute_type=COMPUTE_TYPE)
 
 

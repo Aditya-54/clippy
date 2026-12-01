@@ -12,9 +12,9 @@
     </parent>
 
     <groupId>com.aditya</groupId>
-    <artifactId>clipstream</artifactId>
+    <artifactId>clippy</artifactId>
     <version>1.0.0</version>
-    <name>ClipStream</name>
+    <name>Clippy</name>
     <description>AI video clipping platform: long videos in, captioned vertical short clips out</description>
 
     <developers>

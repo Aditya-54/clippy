@@ -1,8 +1,8 @@
-# ClipStream 🎬
+# Clippy 🎬
 
 **Long videos in. Captioned vertical shorts out.**
 
-ClipStream is an AI video-clipping platform with a **Java 21 / Spring Boot 3** backend. Upload a podcast,
+Clippy is an AI video-clipping platform with a **Java 21 / Spring Boot 3** backend. Upload a podcast,
 stream or lecture, and it finds the most engaging moments on its own. It then renders them as **9:16 clips with
 word-by-word animated captions and a hook title**, ready for Reels, Shorts and TikTok.
 
@@ -108,10 +108,10 @@ Full interactive docs: **`/swagger-ui.html`**
 
 | Property | Default | Purpose |
 |---|---|---|
-| `clipstream.pipeline.max-concurrent-jobs` | 2 | Pipelines running at once |
-| `clipstream.pipeline.max-concurrent-renders` | 3 | FFmpeg encoders at once (CPU guard) |
-| `clipstream.clips.min-seconds` / `max-seconds` | 20 / 60 | Clip length bounds |
-| `clipstream.quota.minutes-per-day` | 180 | Per-user daily processing limit |
+| `clippy.pipeline.max-concurrent-jobs` | 2 | Pipelines running at once |
+| `clippy.pipeline.max-concurrent-renders` | 3 | FFmpeg encoders at once (CPU guard) |
+| `clippy.clips.min-seconds` / `max-seconds` | 20 / 60 | Clip length bounds |
+| `clippy.quota.minutes-per-day` | 180 | Per-user daily processing limit |
 
 ## Tests
 
@@ -125,7 +125,7 @@ virtual threads, and an end-to-end Spring context test (auth, validation, error 
 ## Project structure
 
 ```
-src/main/java/com/aditya/clipstream
+src/main/java/com/aditya/clippy
 ├── job/            # Job + Clip entities, state machine, pipeline orchestration, REST API
 ├── highlight/      # Candidate generation, heuristic scoring, top-K selection, LLM re-ranking
 ├── media/          # FFmpeg process runner, cancellation, loudness analysis, retry

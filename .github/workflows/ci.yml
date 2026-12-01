@@ -18,4 +18,4 @@ jobs:
       - name: Build and test
         run: ./mvnw -B verify
       - name: Build Docker image
-        run: docker build -t clipstream:ci .
+        run: docker build -t clippy:ci .

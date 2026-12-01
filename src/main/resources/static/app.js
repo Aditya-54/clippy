@@ -1,4 +1,4 @@
-// ClipStream web client: vanilla JS, no build step.
+// Clippy web client: vanilla JS, no build step.
 const $ = (id) => document.getElementById(id);
 const ACTIVE = ['QUEUED', 'EXTRACTING_AUDIO', 'TRANSCRIBING', 'ANALYZING', 'RENDERING'];
 
